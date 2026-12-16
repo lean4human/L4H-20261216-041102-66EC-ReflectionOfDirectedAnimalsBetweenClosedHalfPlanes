@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "0 <= i <= 3*j",
+      "id": "cone",
+      "lean_fragment": "(∀ S : Finset (ℕ × ℕ), fourAnimal S → ∀ p ∈ S, p.1 ≤ 3 * p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the half-plane 2*i >= 3*j gives the same numbers",
+      "id": "both-sides",
+      "lean_fragment": "∀ n : ℕ, fourCount leftHalf n = fourCount (fun p => 3 * p.2 ≤ 2 * p.1) n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-764ba0fa88cc0d064e5721d16e744dda24b14af9",
+  "reading": {
+    "en": {
+      "contribution": "The cone bounds make horizontal reflection well defined and lead to a size preserving correspondence.",
+      "credit": "Alain Denise, OEIS A011791, revision twenty. Jeff Sponaugle clarified the model and extended the count in December 2026.",
+      "motivation": "The boundary line passes through lattice sites. A comparison must keep these sites on both sides.",
+      "statement": "Every site of every directed animal satisfies $0\\le i\\le 3j$. For every $n\\ge0$, $a(n)$ equals the count at the same size using $2i\\ge3j$ instead.",
+      "title": "Reflection of directed animals between closed half planes"
+    },
+    "zh": {
+      "contribution": "锥形区域的界限保证逐行反射有定义，并给出保持点数的对应。",
+      "credit": "整数数列在线百科全书 A011791 第二十版，作者为 Alain Denise。Jeff Sponaugle 于二〇二六年十二月明确了格点模型并增补了计数。",
+      "motivation": "边界直线穿过格点，比较时两侧都要保留这些点。",
+      "statement": "任一有向格点动物的每个点都满足 $0\\le i\\le3j$。对每个 $n\\ge0$，把限制换为 $2i\\ge3j$ 后，同样大小的集合个数仍为 $a(n)$。",
+      "title": "有向格点动物在两个闭半平面之间的反射"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-041102-66EC-ReflectionOfDirectedAnimalsBetweenClosedHalfPlanes",
+  "review_scope": {
+    "boundary_cases": "Points on the symmetry line belong to both closed half planes. The source is fixed.",
+    "correspondence": {
+      "conclusion": "Every site of every directed animal satisfies $0\\le i\\le 3j$. For every $n\\ge0$, $a(n)$ equals the count at the same size using $2i\\ge3j$ instead.",
+      "correspondence": "At height j replace horizontal position i by three times j minus i. On the cone this is an involution and changes step k to three minus k. It fixes the source and boundary, interchanges the two conditions and preserves cardinality. The target includes both the cone bound and equality for each size.",
+      "definitions": "At positive height each site needs one predecessor inside the set. Height decreases strictly on tracing a path back, so the root is reached. Conversely the last edge gives such a predecessor. A path to height j visits j plus one distinct sites. Thus j is at most n and the horizontal coordinate is between zero and three times n. The finite rectangle loses no sets and each subset occurs once.",
+      "hypotheses": "A directed animal is a finite set containing $(0,0)$. Every site has a path from the origin within the set using steps $(k,1)$ with $k\\in\\{0,1,2,3\\}$. For $n\\ge0$, let $a(n)$ count such sets of size $n+1$ with $2i\\le3j$ at every site $(i,j)$.",
+      "reviewer": "site-review-0U0FYUgni3Kin1c-nsao7tHI24Kb0S3W_jE60KG-u_E",
+      "scope": "Cone and reflection, second part of line 5",
+      "source_statement": "Every site of every directed animal satisfies $0\\le i\\le 3j$. For every $n\\ge0$, $a(n)$ equals the count at the same size using $2i\\ge3j$ instead."
+    },
+    "dependencies": "Finite products, powersets, filtering and cardinality. Natural inequalities for the cone and the reversed boundary.",
+    "domains": "Finite sets of pairs of natural numbers rooted at the origin. Heights increase by one. The cone assertion is unrestricted. Both counts range over every natural index.",
+    "nonvacuity": "The origin alone qualifies at index zero. At index one the first horizontal displacement can be zero or one on the left.",
+    "preparer": "site-publication-764ba0fa88cc0d064e5721d16e744dda24b14af9",
+    "reviewer": "site-review-0U0FYUgni3Kin1c-nsao7tHI24Kb0S3W_jE60KG-u_E",
+    "source_sha256": "a77d2abc0dc988f108f9d39c3fa76e2dd644d8eb8e5f55b4774d31fb4f69a438",
+    "target_digest": "f09007d339c94620602071c9ac9ff5f99d2ae5be57046131e50efb175af98f81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alain Denise",
+      "Jeff Sponaugle"
+    ],
+    "locator": "Cone and reflection, second part of line 5",
+    "path": "README.md",
+    "prior_credit": "Alain Denise, OEIS A011791, revision twenty. Jeff Sponaugle clarified the model and extended the count in December 2026.",
+    "revision": "764ba0fa88cc0d064e5721d16e744dda24b14af9",
+    "sha256": "a77d2abc0dc988f108f9d39c3fa76e2dd644d8eb8e5f55b4774d31fb4f69a438"
+  },
+  "source_digest": "a77d2abc0dc988f108f9d39c3fa76e2dd644d8eb8e5f55b4774d31fb4f69a438",
+  "sources": {
+    "README.md": {
+      "sha256": "a77d2abc0dc988f108f9d39c3fa76e2dd644d8eb8e5f55b4774d31fb4f69a438"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef fourAnimal (S : Finset (ℕ × ℕ)) : Prop :=\n  (0, 0) ∈ S ∧ ∀ p ∈ S, p = (0, 0) ∨\n    ∃ q ∈ S, ∃ k : ℕ, k ≤ 3 ∧ p = (q.1 + k, q.2 + 1)\n\ndef leftHalf (p : ℕ × ℕ) : Prop := 2 * p.1 ≤ 3 * p.2\n\nnoncomputable def fourCount (side : (ℕ × ℕ) → Prop) (n : ℕ) : ℕ := by\n  classical\n  exact (((Finset.range (3 * n + 1) ×ˢ Finset.range (n + 1)).powerset).filter\n    (fun S => S.card = n + 1 ∧ fourAnimal S ∧ ∀ p ∈ S, side p)).card\n\ndef wishpool_target_prop : Prop :=\n  (∀ S : Finset (ℕ × ℕ), fourAnimal S → ∀ p ∈ S, p.1 ≤ 3 * p.2) ∧\n  ∀ n : ℕ, fourCount leftHalf n = fourCount (fun p => 3 * p.2 ≤ 2 * p.1) n\n",
+    "state": "preparing",
+    "target_digest": "f09007d339c94620602071c9ac9ff5f99d2ae5be57046131e50efb175af98f81"
+  },
+  "target_id": "proposition"
+}
