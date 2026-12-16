@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the animal consists of the origin. At height one the allowed horizontal positions in the left half plane are zero and one.",
+      "clause": "cone",
+      "conclusion": "Starting from the origin, a step of height one adds at most three horizontally, establishing the cone inequality for every site.",
+      "definitions": "A finite animal contains the origin and every other site has a predecessor at the preceding height. This gives in-set reachability by induction on height.",
+      "dependencies": "The candidate uses finite sets and natural arithmetic. The series form uses Mathlib’s integral formal power series for coefficient identities.",
+      "hypotheses": "Each upward step permits horizontal increments zero, one, two or three. The counted shapes lie in the specified closed half plane.",
+      "nonvacuity": "The origin and a vertical chain satisfy the predecessor and half-plane rules at every positive animal size.",
+      "quantifiers": "The assertion ranges over all finite sizes and every set in the indicated domain. The input n is a natural number and the set size is one greater.",
+      "scope_and_credit": "The exact frozen OEIS revision records the lattice clarification by Jeff Sponaugle in Alain Denise’s entry. The comparison series is independently pinned where it is used.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the animal consists of the origin. At height one the allowed horizontal positions in the left half plane are zero and one.",
+      "clause": "both-sides",
+      "conclusion": "Reflection at each fixed height exchanges the admitted half planes while preserving size and reachability.",
+      "definitions": "A finite animal contains the origin and every other site has a predecessor at the preceding height. This gives in-set reachability by induction on height.",
+      "dependencies": "The candidate uses finite sets and natural arithmetic. The series form uses Mathlib’s integral formal power series for coefficient identities.",
+      "hypotheses": "Each upward step permits horizontal increments zero, one, two or three. The counted shapes lie in the specified closed half plane.",
+      "nonvacuity": "The origin and a vertical chain satisfy the predecessor and half-plane rules at every positive animal size.",
+      "quantifiers": "The assertion ranges over all finite sizes and every set in the indicated domain. The input n is a natural number and the set size is one greater.",
+      "scope_and_credit": "The exact frozen OEIS revision records the lattice clarification by Jeff Sponaugle in Alain Denise’s entry. The comparison series is independently pinned where it is used.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd107a113bf89275ee6700aabe51402946c843d94f9f943ff5cf0f7c81051a93",
+  "repository": "lean4human/L4H-20261216-041102-66EC-ReflectionOfDirectedAnimalsBetweenClosedHalfPlanes",
+  "reviewer_operation": "site-review-0U0FYUgni3Kin1c-nsao7tHI24Kb0S3W_jE60KG-u_E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Each ascending step increases the horizontal coordinate by at most three. Reflection replaces the horizontal coordinate at height j by three times j minus that coordinate. It replaces each permitted horizontal step k by three minus k and exchanges the two closed half planes. Direct enumeration agrees on both sides through size eight.",
+  "source_digest": "a77d2abc0dc988f108f9d39c3fa76e2dd644d8eb8e5f55b4774d31fb4f69a438",
+  "target_id": "proposition"
+}
