@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "f09007d339c94620602071c9ac9ff5f99d2ae5be57046131e50efb175af98f81",
-      "source": {
-        "revision": "764ba0fa88cc0d064e5721d16e744dda24b14af9",
-        "path": "README.md",
-        "sha256": "a77d2abc0dc988f108f9d39c3fa76e2dd644d8eb8e5f55b4774d31fb4f69a438",
-        "authors": [
-          "Alain Denise",
-          "Jeff Sponaugle"
-        ],
-        "locator": "Cone and reflection, second part of line 5",
-        "prior_credit": "Alain Denise, OEIS A011791, revision twenty. Jeff Sponaugle clarified the model and extended the count in December 2026."
-      },
       "reading": {
         "en": {
           "statement": "Every site of every directed animal satisfies $0\\le i\\le 3j$. For every $n\\ge0$, $a(n)$ equals the count at the same size using $2i\\ge3j$ instead.",
@@ -36,7 +23,44 @@
           "title": "有向格点动物在两个闭半平面之间的反射",
           "value": "锥形区域的界限保证逐行反射有定义，并给出保持点数的对应。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Points on the symmetry line belong to both closed half planes. The source is fixed.",
+        "correspondence": {
+          "conclusion": "Every site of every directed animal satisfies $0\\le i\\le 3j$. For every $n\\ge0$, $a(n)$ equals the count at the same size using $2i\\ge3j$ instead.",
+          "correspondence": "At height j replace horizontal position i by three times j minus i. On the cone this is an involution and changes step k to three minus k. It fixes the source and boundary, interchanges the two conditions and preserves cardinality. The target includes both the cone bound and equality for each size.",
+          "definitions": "At positive height each site needs one predecessor inside the set. Height decreases strictly on tracing a path back, so the root is reached. Conversely the last edge gives such a predecessor. A path to height j visits j plus one distinct sites. Thus j is at most n and the horizontal coordinate is between zero and three times n. The finite rectangle loses no sets and each subset occurs once.",
+          "hypotheses": "A directed animal is a finite set containing $(0,0)$. Every site has a path from the origin within the set using steps $(k,1)$ with $k\\in\\{0,1,2,3\\}$. For $n\\ge0$, let $a(n)$ count such sets of size $n+1$ with $2i\\le3j$ at every site $(i,j)$.",
+          "reviewer": "site-review-0U0FYUgni3Kin1c-nsao7tHI24Kb0S3W_jE60KG-u_E",
+          "scope": "Cone and reflection, second part of line 5",
+          "source_statement": "Every site of every directed animal satisfies $0\\le i\\le 3j$. For every $n\\ge0$, $a(n)$ equals the count at the same size using $2i\\ge3j$ instead."
+        },
+        "dependencies": "Finite products, powersets, filtering and cardinality. Natural inequalities for the cone and the reversed boundary.",
+        "domains": "Finite sets of pairs of natural numbers rooted at the origin. Heights increase by one. The cone assertion is unrestricted. Both counts range over every natural index.",
+        "evidence": {
+          "audit_sha256": "e1894c9a4d8f6d257455c6e4724b31a816d43fb4f1d1466e34e84f3bcdbdc70f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd107a113bf89275ee6700aabe51402946c843d94f9f943ff5cf0f7c81051a93"
+        },
+        "nonvacuity": "The origin alone qualifies at index zero. At index one the first horizontal displacement can be zero or one on the left.",
+        "preparer": "site-publication-764ba0fa88cc0d064e5721d16e744dda24b14af9",
+        "reviewer": "site-review-0U0FYUgni3Kin1c-nsao7tHI24Kb0S3W_jE60KG-u_E",
+        "source_sha256": "a77d2abc0dc988f108f9d39c3fa76e2dd644d8eb8e5f55b4774d31fb4f69a438",
+        "target_digest": "f09007d339c94620602071c9ac9ff5f99d2ae5be57046131e50efb175af98f81"
+      },
+      "source": {
+        "authors": [
+          "Alain Denise",
+          "Jeff Sponaugle"
+        ],
+        "locator": "Cone and reflection, second part of line 5",
+        "path": "README.md",
+        "prior_credit": "Alain Denise, OEIS A011791, revision twenty. Jeff Sponaugle clarified the model and extended the count in December 2026.",
+        "revision": "764ba0fa88cc0d064e5721d16e744dda24b14af9",
+        "sha256": "a77d2abc0dc988f108f9d39c3fa76e2dd644d8eb8e5f55b4774d31fb4f69a438"
+      },
+      "state": "ready",
+      "target_digest": "f09007d339c94620602071c9ac9ff5f99d2ae5be57046131e50efb175af98f81"
     }
   }
 }
